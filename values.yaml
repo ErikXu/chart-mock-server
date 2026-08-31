@@ -1,0 +1,33 @@
+replicaCount: 1
+
+staticResponses:
+  - path: /mock1
+    json: |
+      {
+          "success": true,
+          "data": {
+              "rows": []
+          }
+      }
+  
+  - path: /mock2
+    json: |
+      {
+          "success": true,
+          "data": {
+              "rows": []
+          }
+      }
+
+image:
+  repository: nginx
+  tag: alpine
+  pullPolicy: IfNotPresent
+
+resources:
+  limits:
+    cpu: 1000m
+    memory: 1024Mi
+  requests:
+    cpu: 500m
+    memory: 512Mi
